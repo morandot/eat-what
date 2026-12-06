@@ -1,26 +1,25 @@
 <script setup lang="ts">
-import { inject } from 'vue'
-import type { TabContext } from '../types'
+import { inject } from "vue";
+import type { TabContext } from "../types";
 
-const tab = inject<TabContext>('tab')
+const tab = inject<TabContext>("tab");
 </script>
 
 <template>
   <div class="tab-wrapper">
     <!-- 主容器：保持边框稳定 -->
     <div class="segmented-control px-panel" role="tablist" aria-label="切换抽取模式">
-      
       <!-- 移动滑块 -->
-      <div 
-        class="tab-indicator" 
+      <div
+        class="tab-indicator"
         :style="{ transform: `translateX(${tab?.activeTab.value === 'eat' ? '0' : '100%'})` }"
       >
         <div class="indicator-inner"></div>
       </div>
 
       <!-- 按钮层：移除 Emoji -->
-      <button 
-        class="tab-btn" 
+      <button
+        class="tab-btn"
         role="tab"
         :aria-selected="tab?.activeTab.value === 'eat'"
         :class="{ 'is-active': tab?.activeTab.value === 'eat' }"
@@ -28,9 +27,9 @@ const tab = inject<TabContext>('tab')
       >
         <span class="label font-pixel">吃什么</span>
       </button>
-      
-      <button 
-        class="tab-btn" 
+
+      <button
+        class="tab-btn"
         role="tab"
         :aria-selected="tab?.activeTab.value === 'drink'"
         :class="{ 'is-active': tab?.activeTab.value === 'drink' }"
@@ -100,7 +99,7 @@ const tab = inject<TabContext>('tab')
 }
 
 .tab-btn.is-active {
-  color: #FFFFFF;
+  color: #ffffff;
 }
 
 /* hover 仅在精确指针设备（鼠标）生效，避免触屏点击后粘住 */

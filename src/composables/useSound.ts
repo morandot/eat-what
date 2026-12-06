@@ -1,4 +1,4 @@
-import { ref, watch, onMounted } from 'vue';
+import { ref, watch, onMounted } from "vue";
 
 export function useSound() {
   const soundEnabled = ref<boolean>(true);
@@ -12,7 +12,7 @@ export function useSound() {
           ctx = new AudioContextClass();
         }
       } catch (e) {
-        console.warn('Web Audio API not supported:', e);
+        console.warn("Web Audio API not supported:", e);
       }
     }
   };
@@ -41,28 +41,28 @@ export function useSound() {
       osc.start();
       osc.stop(ctx.currentTime + duration);
     } catch (e) {
-      console.warn('Audio playback failed', e)
+      console.warn("Audio playback failed", e);
     }
   };
 
-  const playClick = (): void => playTone(800, 'square', 0.08);
-  const playTick = (): void => playTone(600, 'square', 0.03);
-  const playResult = (): void => playTone(400, 'square', 0.2, true);
+  const playClick = (): void => playTone(800, "square", 0.08);
+  const playTick = (): void => playTone(600, "square", 0.03);
+  const playResult = (): void => playTone(400, "square", 0.2, true);
 
   onMounted(() => {
     try {
-      const saved = localStorage.getItem('eatwhat-sound');
-      soundEnabled.value = saved === null ? true : saved === 'true';
-    } catch (e) {
+      const saved = localStorage.getItem("eatwhat-sound");
+      soundEnabled.value = saved === null ? true : saved === "true";
+    } catch {
       soundEnabled.value = true;
     }
   });
 
   watch(soundEnabled, (val) => {
     try {
-      localStorage.setItem('eatwhat-sound', val.toString());
+      localStorage.setItem("eatwhat-sound", val.toString());
     } catch (e) {
-      console.error('Failed to persist sound preference', e)
+      console.error("Failed to persist sound preference", e);
     }
   });
 

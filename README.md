@@ -80,7 +80,7 @@ To rotate the key: in a **single commit**, add the new `public/<newkey>.txt` (co
 
 1. Add the site at <https://www.bing.com/webmasters> — verification can reuse the Google Search Console property or a DNS/meta tag.
 2. **Sitemaps** → submit `https://eatwhat.nopress.net/sitemap.xml`.
-3. **IndexNow** → opt in. Submissions then appear under *URLs submitted in the last 10 hours* with source `Self`.
+3. **IndexNow** → opt in. Submissions then appear under _URLs submitted in the last 10 hours_ with source `Self`.
 4. Optionally use **URL Inspection** to request indexing of individual URLs.
 
 ## License

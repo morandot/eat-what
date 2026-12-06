@@ -1,7 +1,7 @@
 /**
  * 抽取类别：吃什么 | 喝什么
  */
-export type TabType = 'eat' | 'drink';
+export type TabType = "eat" | "drink";
 
 /**
  * 历史记录条目
@@ -33,8 +33,4 @@ export interface TabContext {
 /**
  * 像素功能图标名称（统一 16×16 viewBox，crispEdges）
  */
-export type FunctionalIconName =
-  | 'px-speaker-on'
-  | 'px-speaker-off'
-  | 'px-trash'
-  | 'px-history';
+export type FunctionalIconName = "px-speaker-on" | "px-speaker-off" | "px-trash" | "px-history";

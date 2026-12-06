@@ -8,8 +8,8 @@
 
 /* 像素字体（本地化，替代失效的 CDN 引用） */
 @font-face {
-  font-family: 'Zpix';
-  src: url('/fonts/zpix-subset.woff2') format('woff2');
+  font-family: "Zpix";
+  src: url("/fonts/zpix-subset.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -17,27 +17,29 @@
 
 :root {
   /* --- 核心配色：高质感复古暖调 --- */
-  --bg: #F7F5F0;           /* 奶油米白背景 */
-  --panel-bg: #FFFFFF;     /* 纯白面板 */
-  --inner-bg: #EEEBE3;     /* 次级灰调背景 */
-  --result-screen-bg: #C0B8AB;
-  
-  --border: #2D2D2D;       /* 核心边框色 */
-  --shadow: #2D2D2D;       /* 核心阴影色 */
-  
+  --bg: #f7f5f0; /* 奶油米白背景 */
+  --panel-bg: #ffffff; /* 纯白面板 */
+  --inner-bg: #eeebe3; /* 次级灰调背景 */
+  --result-screen-bg: #c0b8ab;
+
+  --border: #2d2d2d; /* 核心边框色 */
+  --shadow: #2d2d2d; /* 核心阴影色 */
+
   /* --- 文字层级：确保极致可读性 --- */
-  --text-main: #1F1F1F;    /* 主文本 */
-  --text-sub: #525252;     /* 次文本 */
-  --text-weak: #757575;    /* 弱提示/页脚/时间 */
-  
+  --text-main: #1f1f1f; /* 主文本 */
+  --text-sub: #525252; /* 次文本 */
+  --text-weak: #757575; /* 弱提示/页脚/时间 */
+
   /* --- 强调色：统一红色系 --- */
-  --accent-color: #E14D4D;
-  --accent-active: #C13D3D;
-  --text-on-accent: #FFFFFF;
+  --accent-color: #e14d4d;
+  --accent-active: #c13d3d;
+  --text-on-accent: #ffffff;
 
   --container-width: 560px;
-  --font-pixel: 'Zpix', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-pixel: "Zpix", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
 }
 
 body {
@@ -73,7 +75,7 @@ button {
 
 /* 极其克制的背景装饰 */
 body::before {
-  content: '';
+  content: "";
   position: fixed;
   inset: 0;
   background-image: radial-gradient(var(--border) 1px, transparent 0);
@@ -119,7 +121,9 @@ body::before {
   cursor: pointer;
   border: 3px solid var(--border);
   font-family: var(--font-pixel);
-  transition: transform 0.1s steps(2), box-shadow 0.1s steps(2);
+  transition:
+    transform 0.1s steps(2),
+    box-shadow 0.1s steps(2);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -132,5 +136,10 @@ body::before {
   box-shadow: 0 0 0 0 var(--shadow) !important;
 }
 
-.bg-accent { background-color: var(--accent-color); color: var(--text-on-accent); }
-.text-accent { color: var(--accent-color); }
+.bg-accent {
+  background-color: var(--accent-color);
+  color: var(--text-on-accent);
+}
+.text-accent {
+  color: var(--accent-color);
+}

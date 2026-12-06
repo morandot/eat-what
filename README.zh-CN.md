@@ -81,4 +81,4 @@ npm run indexnow -- <url>...  # 只提交指定 URL
 
 ## 开源协议
 
-[MIT License](./LICENSE) 
+[MIT License](./LICENSE)

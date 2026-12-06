@@ -1,40 +1,40 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, computed } from 'vue'
+import { ref, onMounted, onUnmounted, computed } from "vue";
 
 interface Props {
   isRolling: boolean;
 }
 
-const props = defineProps<Props>()
+const props = defineProps<Props>();
 
-const dots = ref<string>('')
-let timer: ReturnType<typeof setInterval> | null = null
+const dots = ref<string>("");
+let timer: ReturnType<typeof setInterval> | null = null;
 
 onMounted(() => {
   timer = setInterval(() => {
     if (props.isRolling) {
-      dots.value = dots.value.length >= 3 ? '' : dots.value + '.'
+      dots.value = dots.value.length >= 3 ? "" : dots.value + ".";
     } else {
-      dots.value = ''
+      dots.value = "";
     }
-  }, 300)
-})
+  }, 300);
+});
 
 onUnmounted(() => {
-  if (timer) clearInterval(timer)
-})
+  if (timer) clearInterval(timer);
+});
 
 const buttonText = computed((): string => {
-  if (props.isRolling) return `抽取中${dots.value}`
-  return '开始抽取'
-})
+  if (props.isRolling) return `抽取中${dots.value}`;
+  return "开始抽取";
+});
 </script>
 
 <template>
   <div class="button-wrapper">
-    <button 
-      class="main-roll-btn px-button bg-accent" 
-      :class="{ 'rolling': isRolling }"
+    <button
+      class="main-roll-btn px-button bg-accent"
+      :class="{ rolling: isRolling }"
       :disabled="isRolling"
       :aria-label="isRolling ? '抽取中' : '开始抽取'"
     >
@@ -58,7 +58,10 @@ const buttonText = computed((): string => {
   transform: translateY(-8px);
   position: relative;
   letter-spacing: 4px;
-  transition: transform 0.1s steps(2), box-shadow 0.1s steps(2), background-color 0.1s steps(2);
+  transition:
+    transform 0.1s steps(2),
+    box-shadow 0.1s steps(2),
+    background-color 0.1s steps(2);
 }
 
 .bg-accent {

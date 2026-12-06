@@ -1,33 +1,33 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import IconPx from './icons/IconPx.vue'
-import type { HistoryItem, TabType } from '../types'
+import { computed } from "vue";
+import IconPx from "./icons/IconPx.vue";
+import type { HistoryItem, TabType } from "../types";
 
 interface Props {
   history: HistoryItem[];
   activeTab: TabType;
 }
 
-const props = defineProps<Props>()
+const props = defineProps<Props>();
 
 interface Emits {
-  (e: 'select', name: string): void;
-  (e: 'clear'): void;
+  (e: "select", name: string): void;
+  (e: "clear"): void;
 }
 
-const emit = defineEmits<Emits>()
+const emit = defineEmits<Emits>();
 
 const filteredHistory = computed((): HistoryItem[] => {
-  return props.history.filter(h => h.type === props.activeTab)
-})
+  return props.history.filter((h) => h.type === props.activeTab);
+});
 
 const formatDisplayTime = (timeStr: string): string => {
-  if (!timeStr) return ''
-  if (timeStr.indexOf('-') === -1) {
-    return `今日 ${timeStr}`
+  if (!timeStr) return "";
+  if (timeStr.indexOf("-") === -1) {
+    return `今日 ${timeStr}`;
   }
-  return timeStr
-}
+  return timeStr;
+};
 </script>
 
 <template>
@@ -53,13 +53,10 @@ const formatDisplayTime = (timeStr: string): string => {
       <div v-if="filteredHistory.length === 0" class="empty-state">
         <p>暂无抽取记录</p>
       </div>
-      
+
       <ul v-else class="record-list">
         <li v-for="(item, idx) in filteredHistory" :key="idx" class="record-item">
-          <button 
-            @click="emit('select', item.name)" 
-            class="record-btn"
-          >
+          <button @click="emit('select', item.name)" class="record-btn">
             <span class="item-name">{{ item.name }}</span>
             <span class="item-time">{{ formatDisplayTime(item.time) }}</span>
           </button>
@@ -80,7 +77,7 @@ const formatDisplayTime = (timeStr: string): string => {
 .panel-header {
   padding: 12px 16px;
   background-color: var(--border);
-  color: #FFFFFF;
+  color: #ffffff;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -105,13 +102,16 @@ const formatDisplayTime = (timeStr: string): string => {
 }
 
 .clear-btn {
-  background: #FFFFFF;
+  background: #ffffff;
   color: var(--border);
   border: 2px solid var(--border);
   padding: 2px 8px;
   font-size: 0.75rem;
   cursor: pointer;
-  transition: transform 0.1s steps(2), box-shadow 0.1s steps(2), background-color 0.1s steps(2);
+  transition:
+    transform 0.1s steps(2),
+    box-shadow 0.1s steps(2),
+    background-color 0.1s steps(2);
   box-shadow: 2px 2px 0 0 var(--shadow);
   display: inline-flex;
   align-items: center;

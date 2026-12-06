@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { getIcon } from '../data/foods'
-import type { TabType } from '../types'
+import { computed } from "vue";
+import { getIcon } from "../data/foods";
+import type { TabType } from "../types";
 
 interface Props {
   isRolling: boolean;
@@ -9,11 +9,11 @@ interface Props {
   activeTab: TabType;
 }
 
-const props = defineProps<Props>()
+const props = defineProps<Props>();
 
 const iconContent = computed(() => {
-  return getIcon(props.currentResult, props.activeTab)
-})
+  return getIcon(props.currentResult, props.activeTab);
+});
 </script>
 
 <template>
@@ -21,12 +21,16 @@ const iconContent = computed(() => {
     <div class="inner-screen">
       <div class="state-container">
         <!-- 抽取中/结果态内容 -->
-        <div v-if="currentResult || isRolling" class="content-box" :class="{ 'rolling-anim': isRolling }">
+        <div
+          v-if="currentResult || isRolling"
+          class="content-box"
+          :class="{ 'rolling-anim': isRolling }"
+        >
           <div class="result-emoji-box">
             <div v-html="iconContent" class="svg-container"></div>
           </div>
           <div class="result-info">
-            <h2 class="result-name font-pixel">{{ currentResult || '匹配中' }}</h2>
+            <h2 class="result-name font-pixel">{{ currentResult || "匹配中" }}</h2>
             <div v-if="!isRolling" class="result-hint-box">
               <p class="result-hint">看起来是个不错的选择！</p>
             </div>
@@ -109,8 +113,14 @@ const iconContent = computed(() => {
 }
 
 @keyframes cursor-blink {
-  0%, 49% { opacity: 1; }
-  50%, 100% { opacity: 0; }
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
 }
 
 .result-emoji-box {
@@ -161,8 +171,14 @@ const iconContent = computed(() => {
 }
 
 @keyframes vertical-roll {
-  0% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-  100% { transform: translateY(0); }
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(0);
+  }
 }
 </style>

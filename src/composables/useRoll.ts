@@ -1,4 +1,4 @@
-import { ref, onUnmounted } from 'vue';
+import { ref, onUnmounted } from "vue";
 
 export function useRoll(playTick: () => void, playResult: () => void) {
   const isRolling = ref<boolean>(false);
